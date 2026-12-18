@@ -18,8 +18,7 @@ const linters: Linters[] = [{
     }
 }, {
     name: 'embeddedstructfieldcheck',
-    description: ' Go Linter 🧐 (available in golangci-lint) that checks that embedded fields should be at the top of the field list of a struct, and there must be an empty line separating embedded fields from regular fields.\n' +
-        'Topics',
+    description: 'Go linter available in golangci-lint that checks embedded field ordering and separation in Go structs.',
     link: {
         url: 'https://github.com/manuelarte/embeddedstructfieldcheck',
     }
@@ -44,46 +43,24 @@ const linters: Linters[] = [{
 }];
 ---
 
-<div>
-    <!-- <h2 class="text-2xl font-bold text-white mb-4">Latest Projects</h2> -->
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        {linters.map(linter =>
-
-            <div class="flex flex-col justify-center items-start border border-gray-700 rounded-lg p-4 bg-black">
-
-                <h3 class="text-xl font-semibold text-white mb-2">
-                    {linter.name}
-                </h3>
-
-                <p class="text-gray-400">
-                    {linter.description}
-                </p>
-
-                {
-                    linter.link?.url ?
-                        <a
-                            href={linter.link.url}
-                            title={linter.link.title || linter.name}
-                            target={linter.link.target || '_blank'}
-                            class="
-                                w-full px-4 py-2.5 mt-4 text-center
-
-                                border border-gray-600 rounded-lg
-
-                                hover:text-primary
-                                hover:border-primary
-                            ">
-                            {linter.link.buttonLabel || 'Repository'}
-                        </a>
-                    : null
-                }
-
+<div class="tool-grid">
+    {linters.map(linter =>
+        <article class="tool-card">
+            <div class="tool-card-title">
+                <span class="tool-dot" aria-hidden="true"></span>
+                <h4>{linter.name}</h4>
             </div>
-
-        )}
-
-    </div>
-
+            <p>{linter.description}</p>
+            {linter.link?.url &&
+                <a
+                    href={linter.link.url}
+                    title={linter.link.title || linter.name}
+                    target={linter.link.target || '_blank'}
+                    rel="noopener noreferrer"
+                    class="project-link">
+                    Repository <span aria-hidden="true">↗</span>
+                </a>
+            }
+        </article>
+    )}
 </div>
