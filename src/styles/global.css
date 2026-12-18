@@ -190,8 +190,10 @@ a:focus-visible {
 
 .hero-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    column-gap: 24px;
+    row-gap: 16px;
     margin-top: 30px;
 }
 
@@ -327,6 +329,46 @@ a:focus-visible {
     border-top: 1px solid var(--line);
 }
 
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.impact-card {
+    min-height: 205px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgb(255 255 255 / 65%);
+}
+
+.impact-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.impact-card h3 {
+    max-width: 360px;
+    margin: 20px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.impact-card p {
+    max-width: 470px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
 .section-heading {
     display: flex;
     align-items: end;
@@ -379,7 +421,7 @@ a:focus-visible {
 
 .talk-row {
     display: grid;
-    min-height: 86px;
+    min-height: 94px;
     grid-template-columns: 42px 44px 1fr auto 20px;
     align-items: center;
     gap: 18px;
@@ -427,10 +469,36 @@ a:focus-visible {
     color: var(--green);
 }
 
-.talk-details p {
+.talk-details .talk-title {
     margin: 5px 0 0;
     color: var(--muted);
     font-size: 12px;
+}
+
+.talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+
+.talk-recording {
+    display: inline-flex;
+    gap: 5px;
+    margin-top: 6px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.talk-recording:hover {
+    color: var(--orange);
+}
+
+.talk-details .talk-location {
+    margin: 3px 0 0;
+    color: #9aa39c;
+    font-size: 10px;
 }
 
 .talk-year {
@@ -696,6 +764,10 @@ a:focus-visible {
     .tool-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .impact-card {
+        padding: 20px;
+    }
 }
 
 @media (max-width: 520px) {
@@ -757,7 +829,7 @@ a:focus-visible {
     }
 
     .talk-row {
-        min-height: 76px;
+        min-height: 88px;
         grid-template-columns: 27px 38px 1fr auto;
         gap: 11px;
     }
@@ -776,7 +848,8 @@ a:focus-visible {
     }
 
     .project-grid,
-    .tool-grid {
+    .tool-grid,
+    .impact-grid {
         grid-template-columns: 1fr;
     }
 
@@ -805,6 +878,19 @@ a:focus-visible {
 
     .back-to-top {
         margin-left: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-block: 14px;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: space-between;
     }
 }
 

@@ -6,28 +6,52 @@ import ContentProjects from '../components/ContentProjects.astro';
 import ContentLinters from '../components/ContentLinters.astro';
 
 const talks = [
-    { event: 'Gophercamp', location: 'Brno', year: '2026', mark: 'GC' },
+    {
+        event: 'Gophercamp',
+        title: 'Create Your First Linter',
+        location: 'Brno, Czech Republic',
+        year: '2026',
+        mark: 'GC',
+        videoUrl: 'https://www.youtube.com/watch?v=f5Hirkpn00M',
+    },
     {
         event: 'DevFest Hamburg',
-        location: '',
+        title: 'Create Your First Linter',
+        location: 'Hamburg, Germany',
         year: '2026',
         mark: 'DH',
         url: 'https://hamburg.devfest.de/speakers/236d68a0-0fc3-478c-b1ed-8577dca0ed46',
+        resourceUrl: 'https://github.com/manuelarte/workshop-create-your-first-linter',
+        resourceLabel: 'Workshop repository',
     },
-    { event: 'DevFest Berlin', location: '', year: '2026', mark: 'DB' },
+    {
+        event: 'DevFest Berlin',
+        title: 'Create Your First Linter',
+        location: 'Berlin, Germany',
+        year: '2026',
+        mark: 'DB',
+        resourceUrl: 'https://github.com/manuelarte/workshop-create-your-first-linter',
+        resourceLabel: 'Workshop repository',
+    },
     {
         event: 'NIDC',
-        location: '',
+        title: 'Create Your First Linter',
+        location: 'Belfast, Northern Ireland',
         year: '2026',
         mark: 'NI',
         url: 'https://agenda.nidevconf.com/speakers/manuel-doncel-martos',
+        resourceUrl: 'https://github.com/manuelarte/workshop-create-your-first-linter',
+        resourceLabel: 'Workshop repository',
     },
     {
         event: 'DevDay',
-        location: '',
+        title: 'Create Your First Linter In Rust',
+        location: 'Mons, Belgium',
         year: '2026',
         mark: 'DD',
         url: 'https://www.devday.be/speakers/manuel-doncel-martos',
+        resourceUrl: 'https://github.com/manuelarte/talks/tree/main/2026/create-your-first-linter-rust',
+        resourceLabel: 'Talk repository',
     },
 ];
 ---
@@ -41,6 +65,7 @@ const talks = [
             </a>
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="#about">About</a>
+                <a href="#experience">Experience</a>
                 <a href="#talks">Speaking</a>
                 <a href="#work">Open source</a>
                 <a class="nav-contact" href="mailto:manueldoncelmartos@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
@@ -59,6 +84,13 @@ const talks = [
                     </p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+                        <a
+                            class="text-link"
+                            href="https://github.com/manuelarte/my-resume/blob/master/ManuelDoncel_TechLead.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            View résumé <span aria-hidden="true">↗</span>
+                        </a>
                         <a class="text-link" href="mailto:manueldoncelmartos@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="hero-location">
@@ -70,6 +102,34 @@ const talks = [
                     <div class="portrait-frame"><Profile /></div>
                     <div class="portrait-note"><span class="note-star">✳</span><span>Curious by nature.<br />Engineer by choice.</span></div>
                     <span class="portrait-index">01 / 04</span>
+                </div>
+            </section>
+
+            <section id="experience" class="content-section experience-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Experience in practice</p>
+                        <h2>Work that matters<span class="heading-period">.</span></h2>
+                    </div>
+                    <p class="section-intro">A couple of examples of the problems I work on and how I support teams.</p>
+                </div>
+                <div class="impact-grid">
+                    <article class="impact-card">
+                        <span class="impact-label">Product onboarding</span>
+                        <h3>Making trading apps easier to join</h3>
+                        <p>
+                            Created the onboarding process for a trading application, including asynchronous
+                            communication with users, validation, and risk assessment.
+                        </p>
+                    </article>
+                    <article class="impact-card">
+                        <span class="impact-label">Current work · Team mentoring</span>
+                        <h3>Building internal tools, growing teams</h3>
+                        <p>
+                            Building an internal application that combines synchronous and asynchronous
+                            communication, while mentoring teammates and helping them grow their skills.
+                        </p>
+                    </article>
                 </div>
             </section>
 
@@ -101,12 +161,29 @@ const talks = [
                                         ? <a href={talk.url} target="_blank" rel="noopener noreferrer">{talk.event}</a>
                                         : talk.event}
                                 </h3>
-                                {talk.location && <p>{talk.location}</p>}
+                                <p class="talk-title">{talk.title}</p>
+                                {(talk.videoUrl || talk.resourceUrl) &&
+                                    <div class="talk-links">
+                                        {talk.videoUrl &&
+                                            <a class="talk-recording" href={talk.videoUrl} target="_blank" rel="noopener noreferrer">
+                                                Watch the talk <span aria-hidden="true">↗</span>
+                                            </a>
+                                        }
+                                        {talk.resourceUrl &&
+                                            <a class="talk-recording" href={talk.resourceUrl} target="_blank" rel="noopener noreferrer">
+                                                {talk.resourceLabel} <span aria-hidden="true">↗</span>
+                                            </a>
+                                        }
+                                    </div>
+                                }
+                                {talk.location && <p class="talk-location">{talk.location}</p>}
                             </div>
                             <span class="talk-year">{talk.year}</span>
                             {talk.url
                                 ? <a class="talk-arrow" href={talk.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${talk.event} speaker profile`}>↗</a>
-                                : <span class="talk-arrow" aria-hidden="true">↗</span>}
+                                : talk.videoUrl
+                                    ? <a class="talk-arrow" href={talk.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${talk.event} talk`}>↗</a>
+                                    : <span class="talk-arrow" aria-hidden="true">↗</span>}
                         </article>
                     ))}
                 </div>
