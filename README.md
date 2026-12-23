@@ -20,13 +20,13 @@ Check out: [manuelarte.github.io][manuelarte.github.io].
 
 ```sh
 # 1. Install dependencies
-npm install
+pnpm install
 
 # 2. Run the development server
-npm run dev
+pnpm dev
 
 # 3. Build for production
-npm run build
+pnpm build
 
 # Deploy the contents of the `./dist` folder wherever you like.
 ```

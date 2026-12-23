@@ -1,2 +1,2 @@
 [codespell]
-skip = ./node_modules,./yarn.lock,package.json,package-lock.json,pnpm-lock.yaml
+skip = ./node_modules,package.json,pnpm-lock.yaml
