@@ -10,8 +10,8 @@
     -webkit-font-smoothing: antialiased;
     --ink: #23332d;
     --muted: #748078;
-    --green: #2f634f;
-    --green-dark: #244b3c;
+    --blue: #315f85;
+    --blue-dark: #244866;
     --line: #e2e4dc;
     --paper: #f7f6f1;
     --white: #fff;
@@ -87,7 +87,7 @@ a:focus-visible {
     height: 34px;
     place-items: center;
     border-radius: 11px;
-    background: var(--green);
+    background: var(--blue);
     color: var(--white);
     font-family: Georgia, serif;
     font-size: 19px;
@@ -112,14 +112,14 @@ a:focus-visible {
 
 .site-nav a:hover,
 .text-link:hover {
-    color: var(--green);
+    color: var(--blue);
 }
 
 .site-nav .nav-contact {
     padding: 11px 16px;
-    border: 1px solid #d5dcd5;
+    border: 1px solid #d5dce5;
     border-radius: 999px;
-    color: var(--green-dark);
+    color: var(--blue-dark);
 }
 
 .nav-contact span {
@@ -145,7 +145,7 @@ a:focus-visible {
     align-items: center;
     gap: 9px;
     margin: 0 0 22px;
-    color: var(--green);
+    color: var(--blue);
     font-size: 11px;
     font-weight: 750;
     letter-spacing: 0.14em;
@@ -158,8 +158,8 @@ a:focus-visible {
     height: 7px;
     flex: 0 0 auto;
     border-radius: 50%;
-    background: #71a184;
-    box-shadow: 0 0 0 4px rgb(113 161 132 / 14%);
+    background: #6f9fc3;
+    box-shadow: 0 0 0 4px rgb(111 159 195 / 14%);
 }
 
 .hero h1,
@@ -176,7 +176,7 @@ a:focus-visible {
 }
 
 .hero h1 span {
-    color: var(--green);
+    color: var(--blue);
     font-style: italic;
 }
 
@@ -215,12 +215,12 @@ a:focus-visible {
 }
 
 .button-primary {
-    background: var(--green);
+    background: var(--blue);
     color: var(--white);
 }
 
 .button-primary:hover {
-    background: var(--green-dark);
+    background: var(--blue-dark);
 }
 
 .button-primary span {
@@ -251,7 +251,7 @@ a:focus-visible {
 .hero-location svg {
     width: 16px;
     fill: none;
-    stroke: var(--green);
+    stroke: var(--blue);
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.7;
@@ -268,7 +268,7 @@ a:focus-visible {
     overflow: hidden;
     aspect-ratio: 0.86;
     border-radius: 48% 48% 8px 8px;
-    background: #d7dfd7;
+    background: #d9e2ea;
 }
 
 .portrait-frame::after {
@@ -317,7 +317,7 @@ a:focus-visible {
     position: absolute;
     right: 0;
     top: 16px;
-    color: var(--green-dark);
+    color: var(--blue-dark);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -344,7 +344,7 @@ a:focus-visible {
 }
 
 .impact-label {
-    color: var(--green);
+    color: var(--blue);
     font-size: 10px;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -405,7 +405,7 @@ a:focus-visible {
 }
 
 .sessionize-link {
-    color: var(--green);
+    color: var(--blue);
     font-size: 11px;
     font-weight: 700;
     text-decoration: none;
@@ -445,10 +445,10 @@ a:focus-visible {
     width: 40px;
     height: 40px;
     place-items: center;
-    border: 1px solid #dce3db;
+    border: 1px solid #dce4eb;
     border-radius: 50%;
-    background: #edf0e9;
-    color: var(--green);
+    background: #edf2f6;
+    color: var(--blue);
     font-size: 10px;
     font-weight: 750;
     letter-spacing: 0.03em;
@@ -466,7 +466,7 @@ a:focus-visible {
 }
 
 .talk-details h3 a:hover {
-    color: var(--green);
+    color: var(--blue);
 }
 
 .talk-details .talk-title {
@@ -485,7 +485,7 @@ a:focus-visible {
     display: inline-flex;
     gap: 5px;
     margin-top: 6px;
-    color: var(--green);
+    color: var(--blue);
     font-size: 10px;
     font-weight: 700;
     text-decoration: none;
@@ -519,7 +519,7 @@ a:focus-visible {
 
 .talk-row:hover .talk-arrow {
     transform: translate(2px, -2px);
-    color: var(--green);
+    color: var(--blue);
 }
 
 .work-section {
@@ -557,7 +557,7 @@ a:focus-visible {
 
 .project-card:hover {
     transform: translateY(-3px);
-    border-color: #bacbbd;
+    border-color: #bccbd8;
     box-shadow: 0 12px 28px rgb(35 51 45 / 5%);
 }
 
@@ -569,7 +569,7 @@ a:focus-visible {
 }
 
 .project-symbol {
-    color: var(--green);
+    color: var(--blue);
     font-size: 18px;
 }
 
@@ -601,7 +601,7 @@ a:focus-visible {
     gap: 7px;
     margin-top: auto;
     padding-top: 16px;
-    color: var(--green);
+    color: var(--blue);
     font-size: 11px;
     font-weight: 700;
     text-decoration: none;
@@ -691,8 +691,8 @@ a:focus-visible {
 }
 
 .social-link:hover {
-    border-color: var(--green);
-    background: var(--green);
+    border-color: var(--blue);
+    background: var(--blue);
     color: var(--white);
 }
 
@@ -707,7 +707,7 @@ a:focus-visible {
 }
 
 .back-to-top:hover {
-    color: var(--green);
+    color: var(--blue);
 }
 
 @media (max-width: 760px) {
