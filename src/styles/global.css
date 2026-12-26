@@ -552,6 +552,8 @@ a:focus-visible {
     border: 1px solid var(--line);
     border-radius: 5px;
     background: rgb(255 255 255 / 66%);
+    color: inherit;
+    text-decoration: none;
     transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -611,6 +613,87 @@ a:focus-visible {
     color: var(--orange);
 }
 
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.tech-tag {
+    padding: 4px 8px;
+    border: 1px solid #dce4eb;
+    border-radius: 999px;
+    background: #edf2f6;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tech-tag-go {
+    border-color: #acdff3;
+    background: #daf3fc;
+    color: #1877a8;
+}
+
+.tech-tag-rust {
+    border-color: #e8b0a5;
+    background: #f8ded7;
+    color: #a33c2b;
+}
+
+.tech-tag-python {
+    border-color: #d3c98a;
+    background: #f7efb8;
+    color: #356b9a;
+}
+
+.tech-tag-fastapi,
+.tech-tag-gorm,
+.tech-tag-axum {
+    border-color: #9dcfc3;
+    background: #dff3ec;
+    color: #267567;
+}
+
+.tech-tag-fastapi {
+    border-color: #8bd7c7;
+    background: #daf4ed;
+    color: #087f71;
+}
+
+.tech-tag-gorm {
+    border-color: #aed1bd;
+    background: #e3f1e8;
+    color: #39775a;
+}
+
+.tech-tag-axum {
+    border-color: #efb4a8;
+    background: #f9e2dc;
+    color: #a34b38;
+}
+
+.tech-tag-terraform {
+    border-color: #c7b6df;
+    background: #eee8f7;
+    color: #67439a;
+}
+
+.tech-tag-gcp {
+    border-color: #b8cce8;
+    background: #e7effa;
+    color: #2f66ad;
+}
+
+.tech-tag-linters {
+    border-color: #d0c9bd;
+    background: #f1eee7;
+    color: #665f54;
+}
+
 .tool-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -626,6 +709,15 @@ a:focus-visible {
     border: 1px solid var(--line);
     border-radius: 5px;
     background: rgb(255 255 255 / 50%);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-3px);
+    border-color: #bccbd8;
+    box-shadow: 0 12px 28px rgb(35 51 45 / 5%);
 }
 
 .tool-card-title {

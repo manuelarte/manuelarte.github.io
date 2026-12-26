@@ -2,6 +2,7 @@
 interface Project {
     name: string;
     description: string;
+    tags: string[];
     link: {
         url?: string;
         target?: string;
@@ -13,49 +14,51 @@ interface Project {
 const projects: Project[] = [{
     name: 'GitHub Kudos',
     description: 'A way to show support to GitHub users.',
+    tags: ['Python', 'FastAPI', 'Terraform', 'GCP'],
     link: {
         url: 'https://github.com/manuelarte/github-kudos-template/',
     }
 }, {
-    name: 'Gocron-gorm-lock',
+    name: 'Gocron-gorm-locker',
     description: 'An open source implementation for go-co-op/gocron locker using Gorm.',
+    tags: ['Go'],
     link: {
         url: 'https://github.com/go-co-op/gocron-gorm-lock',
     }
 }, {
-    name: 'PaGorminator',
+    name: 'Pagorminator',
     description: 'An open source pagination implementation for Gorm.',
+    tags: ['Go', 'Gorm'],
     link: {
         url: 'https://github.com/manuelarte/pagorminator'
     },
 }, {
-    name: 'QR Code Gratis',
+    name: 'QRCodeGratis',
     description: 'API to create QR codes, completely free.',
+    tags: ['Rust', 'Axum', 'Terraform', 'GCP'],
     link: {
-        url: 'https://qrcodegratis.com/docs'
+        url: 'https://github.com/manuelarte/qrcodegratis'
     }
 }];
 ---
 
 <div class="project-grid">
     {projects.map(project =>
-        <article class="project-card">
+        <a
+            class="project-card"
+            href={project.link.url}
+            title={project.link.title || project.name}
+            target={project.link.target || '_blank'}
+            rel="noopener noreferrer">
             <div class="project-card-top">
                 <span class="project-symbol" aria-hidden="true">↗</span>
                 <span class="project-type">Open source</span>
             </div>
             <h4>{project.name}</h4>
             <p>{project.description}</p>
-            {project.link?.url &&
-                <a
-                    href={project.link.url}
-                    title={project.link.title || project.name}
-                    target={project.link.target || '_blank'}
-                    rel="noopener noreferrer"
-                    class="project-link">
-                    {project.link.buttonLabel || 'View project'} <span aria-hidden="true">↗</span>
-                </a>
-            }
-        </article>
+            <div class="project-tags" aria-label="Technologies">
+                {project.tags.map(tag => <span class={`tech-tag tech-tag-${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{tag}</span>)}
+            </div>
+        </a>
     )}
 </div>

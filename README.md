@@ -35,7 +35,9 @@ pnpm build
 
 ### Site & Domain Configuration
 
-- Modify `astro.config.mjs` to update your `site` settings, including metadata for SEO.
+- Modify `astro.config.mjs` to update the deployed `site` URL and build integrations.
+- Update metadata, OpenGraph, and Twitter values in `src/layouts/Layout.astro`.
+- Update the domain and robots configuration in `public/robots.txt` if the site is deployed elsewhere.
 
 ### Theme Customization
 
@@ -43,13 +45,13 @@ pnpm build
 
 ### Updating Content & SEO
 
-Edit the **Frontmatter** variables in these files:
+Edit the content in these files:
 
-- `src/layouts/Layout.astro` – General page info (title, SEO, etc.)
-- `src/components/Socials.astro` – Update your social media links.
-- `src/components/Profile.astro` – Personal profile information.
-- `src/components/ContentProjects.astro` – Projects/portfolio section content.
-- `src/components/ContentAbout.astro` – About section content.
+- `src/pages/index.astro` – About, experience, speaking engagements, and work section content.
+- `src/components/Socials.astro` – Social media links.
+- `src/components/Profile.astro` – Personal profile image component.
+- `src/components/ContentProjects.astro` – Selected project names, descriptions, repositories, and technology tags.
+- `src/components/ContentLinters.astro` – Developer tools and linters.
 
 ### Logo & OpenGraph Image
 

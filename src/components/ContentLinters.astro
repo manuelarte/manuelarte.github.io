@@ -2,6 +2,7 @@
 interface Linters {
     name: string;
     description: string;
+    tags: string[];
     link: {
         url?: string;
         target?: string;
@@ -13,30 +14,35 @@ interface Linters {
 const linters: Linters[] = [{
     name: 'funcorder',
     description: 'Go Linter 🧐 (available in golangci-lint) that checks the order of methods and constructors.',
+    tags: ['Go', 'Linters'],
     link: {
         url: 'https://github.com/manuelarte/funcorder/',
     }
 }, {
     name: 'embeddedstructfieldcheck',
     description: 'Go linter available in golangci-lint that checks embedded field ordering and separation in Go structs.',
+    tags: ['Go', 'Linters'],
     link: {
         url: 'https://github.com/manuelarte/embeddedstructfieldcheck',
     }
 }, {
     name: 'goddddlint',
     description: 'Go Linter 🧐 that checks domain structs honor best practices.',
+    tags: ['Go', 'Linters'],
     link: {
         url: 'https://github.com/manuelarte/goddddlint'
     },
 }, {
     name: 'structinit',
     description: 'Go Linter 🧐 to ensure struct\'s field initialization order matches struct\'s field declaration.',
+    tags: ['Go', 'Linters'],
     link: {
         url: 'https://github.com/manuelarte/structinit'
     },
 }, {
     name: 'funcorder-rs',
     description: '🦀 Rust Linter 🧐 to check that methods are ordered as constructor-public-private.',
+    tags: ['Rust', 'Linters'],
     link: {
         url: 'https://github.com/manuelarte/funcorder-rs'
     },
@@ -45,22 +51,20 @@ const linters: Linters[] = [{
 
 <div class="tool-grid">
     {linters.map(linter =>
-        <article class="tool-card">
+        <a
+            class="tool-card"
+            href={linter.link.url}
+            title={linter.link.title || linter.name}
+            target={linter.link.target || '_blank'}
+            rel="noopener noreferrer">
             <div class="tool-card-title">
                 <span class="tool-dot" aria-hidden="true"></span>
                 <h4>{linter.name}</h4>
             </div>
             <p>{linter.description}</p>
-            {linter.link?.url &&
-                <a
-                    href={linter.link.url}
-                    title={linter.link.title || linter.name}
-                    target={linter.link.target || '_blank'}
-                    rel="noopener noreferrer"
-                    class="project-link">
-                    Repository <span aria-hidden="true">↗</span>
-                </a>
-            }
-        </article>
+            <div class="project-tags" aria-label="Technologies">
+                {linter.tags.map(tag => <span class={`tech-tag tech-tag-${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{tag}</span>)}
+            </div>
+        </a>
     )}
 </div>
